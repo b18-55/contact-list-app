@@ -1,0 +1,99 @@
+/* ============================================
+   styles.css - Contact List Manager
+   Controls layout, colours, form styling,
+   table appearance, and feedback messages
+   ============================================ */
+
+/* --- Global Reset ---
+   Removes default browser margins and padding.
+   box-sizing: border-box means padding and border
+   are included in declared widths, not added on top */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* --- Body ---
+   Light blue-grey background, dark grey text,
+   Arial as the base font throughout */
+body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; }
+
+/* --- Header ---
+   Full-width dark navy bar with white centred title */
+.app-header { background: #1F4E79; color: #fff; padding: 20px 40px; text-align: center; }
+
+/* --- Main Container ---
+   Limits content width to 900px and centres it horizontally */
+.container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+
+/* --- Card Sections (Add, Remove, Table) ---
+   Each section is a white card with a light grey border,
+   rounded corners, inner padding, and a gap below */
+.form-section, .remove-section, .table-section {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+}
+
+/* --- Section Headings ---
+   Navy blue headings with space below before the first form field */
+.form-section h2, .remove-section h2, .table-section h2 {
+    color: #1F4E79;
+    margin-bottom: 18px;
+}
+
+/* --- Form Groups ---
+   Wraps each label and input pair with space between them */
+.form-group { margin-bottom: 14px; }
+
+/* --- Labels ---
+   Displayed as block so they sit above the input.
+   Slightly smaller font and grey colour */
+.form-group label { display: block; font-size: 0.9rem; margin-bottom: 5px; color: #555; }
+
+/* --- Input Fields ---
+   Full width, comfortable padding, light grey border, rounded corners */
+.form-group input { width: 100%; padding: 9px 12px; border: 1px solid #ccc; border-radius: 4px; }
+
+/* --- Input Focus State ---
+   Removes default browser outline and applies navy border on focus */
+.form-group input:focus { outline: none; border-color: #1F4E79; }
+
+/* --- Inline Validation Error Messages ---
+   Red text shown below a field when validation fails.
+   display: block forces it onto its own line below the input */
+.field-error { display: block; color: #c0392b; font-size: 0.82rem; margin-top: 3px; }
+
+/* --- Add Contact Button ---
+   Navy blue background matching the header and headings */
+.btn-add { background: #1F4E79; color: #fff; border: none; padding: 10px 24px; border-radius: 4px; cursor: pointer; }
+
+/* --- Remove Contact Button ---
+   Red background to visually signal a destructive action */
+.btn-remove { background: #c0392b; color: #fff; border: none; padding: 10px 24px; border-radius: 4px; cursor: pointer; }
+
+/* --- Remove Action Feedback Messages ---
+   Green for a successful removal, red for a not-found error.
+   Left margin separates the message from the button */
+.remove-msg.success { color: #27ae60; margin-left: 12px; }
+.remove-msg.error   { color: #c0392b; margin-left: 12px; }
+
+/* --- Contact Table ---
+   Full width with collapsed borders so cells share one border line */
+#contactTable { width: 100%; border-collapse: collapse; }
+
+/* --- Table Header Row ---
+   Same navy blue as the header and buttons for visual consistency */
+#contactTable th { background: #1F4E79; color: #fff; padding: 11px 14px; text-align: left; }
+
+/* --- Table Data Cells ---
+   Comfortable padding with a light grey bottom border between rows */
+#contactTable td { padding: 10px 14px; border-bottom: 1px solid #eee; }
+
+/* --- Alternating Row Colour (Banded Rows) ---
+   Very light blue on even rows to improve readability in longer lists */
+#contactTable tr:nth-child(even) td { background: #f9fbff; }
+
+/* --- Empty State Message ---
+   Shown when the contacts array has no items.
+   Grey italic text so it reads as a placeholder rather than content */
+.empty-msg { color: #888; font-style: italic; margin-top: 10px; }
